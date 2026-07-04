@@ -33,7 +33,7 @@
 //  REEMPLAZÁ ESTOS VALORES CON LOS DE TU PROYECTO
 // ══════════════════════════════════════════════════
 const SUPABASE_URL = 'https://ejlmlhbreuxzcdirifox.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_secret_ZWXPnc0LTtgU0Jjt6pc6jw_7mEhzwOE';
+const SUPABASE_ANON_KEY = 'sb_publishable_IHEpBBOygNwKUr810cxmzQ_vXM3C...';
 // ══════════════════════════════════════════════════
 
 // Exponer globalmente para que el login detecte si hay valores placeholder
