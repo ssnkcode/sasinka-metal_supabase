@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSNKdeploy - CMS SASINKA Metal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- TOP BAR                                      -->
+  <!-- ============================================ -->
+  <header id="topbar">
+    <div class="topbar-left">
+      <span class="topbar-brand">SSNKdeploy</span>
+      <span class="topbar-sep" aria-hidden="true">|</span>
+      <span class="topbar-subtitle">CMS SASINKA Metal</span>
+    </div>
+    <div class="topbar-right">
+      <span id="topbar-status" class="topbar-status"></span>
+      <button id="btn-theme" class="topbar-btn" aria-label="Cambiar tema" title="Cambiar tema">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- LAYOUT PRINCIPAL                             -->
+  <!-- ============================================ -->
+  <div id="layout">
+
+    <!-- SIDEBAR -->
+    <nav id="sidebar" aria-label="Secciones del CMS">
+      <button class="sidebar-btn active" data-section="dashboard" title="Dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="sidebar-btn" data-section="hero" title="Hero">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <span>Hero</span>
+      </button>
+      <button class="sidebar-btn" data-section="prices" title="Precios">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Precios</span>
+      </button>
+      <button class="sidebar-btn" data-section="materials" title="Materiales">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Materiales</span>
+      </button>
+      <button class="sidebar-btn" data-section="contact" title="Contacto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Contacto</span>
+      </button>
+      <button class="sidebar-btn" data-section="config" title="Configuración">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Config</span>
+      </button>
+      <button class="sidebar-btn" data-section="colors" title="Colores">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17" cy="14" r="2"/><circle cx="7" cy="17" r="2"/><path d="M13.5 6.5C13.5 6.5 19 9 20 14c1 5-4 7-4 7"/><path d="M17 14c-2.5 0-4-2-3-4s3.5-3.5 3.5-3.5"/><path d="M7 17c-1.5 0-3-1-3-3s1.5-3 3-3c2 0 3 1.5 3 3S8.5 17 7 17z"/></svg>
+        <span>Colores</span>
+      </button>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- Acciones globales -->
+      <button id="btn-open-site" class="sidebar-btn sidebar-btn--action" title="Abrir sitio en navegador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Abrir Sitio</span>
+      </button>
+
+      <button id="btn-deploy" class="sidebar-btn sidebar-btn--deploy" title="Desplegar en Cloudflare">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <span>Desplegar</span>
+      </button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="content">
+
+      <!-- ========== SECTION: DASHBOARD ========== -->
+      <section id="sec-dashboard" class="content-section active">
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-desc">Panel de control del sitio SASINKA Metal.</p>
+        <div id="dashboard-info" class="dashboard-grid">
+          <div class="dash-card">
+            <span class="dash-card__label">Estado</span>
+            <span id="dash-status" class="dash-card__value">Cargando...</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-card__label">Ruta del sitio</span>
+            <span id="dash-path" class="dash-card__value dash-card__value--sm">Cargando...</span>
+          </div>
+          <div class="dash-card" style="grid-column: span 2;">
+            <span class="dash-card__label">Vista previa (sin caché)</span>
+            <span id="dash-site-url" class="dash-card__value dash-card__value--sm">Cargando...</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-card__label">Precios</span>
+            <span id="dash-prices" class="dash-card__value">0</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-card__label">Materiales</span>
+            <span id="dash-materials" class="dash-card__value">0</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-card__label">Imágenes</span>
+            <span id="dash-images" class="dash-card__value">0</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-card__label">Último deploy</span>
+            <span id="dash-deploy" class="dash-card__value dash-card__value--sm">No realizado</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: HERO ========== -->
+      <section id="sec-hero" class="content-section">
+        <h2 class="section-title">Hero</h2>
+        <p class="section-desc">Título principal y subtítulo que se ven al cargar la página.</p>
+        <form id="form-hero" class="editor-form">
+          <div class="field">
+            <label for="hero-title">Título principal</label>
+            <input type="text" id="hero-title" class="input" placeholder="SASINKA METALES" />
+            <span class="field-hint">Podés usar &lt;br /&gt; para saltos de línea.</span>
+          </div>
+          <div class="field">
+            <label for="hero-subtitle">Subtítulo</label>
+            <input type="text" id="hero-subtitle" class="input" placeholder="Compramos chatarra, cobre, aluminio y más en el acto." />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar Cambios</button>
+            <button type="button" class="btn btn--ghost" id="hero-revert">Revertir</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========== SECTION: PRICES ========== -->
+      <section id="sec-prices" class="content-section">
+        <h2 class="section-title">Precios</h2>
+        <p class="section-desc">Lista de materiales con sus precios. Se muestra en la tabla de precios.</p>
+        <div class="toolbar">
+          <button id="prices-add" class="btn btn--primary btn--sm">+ Agregar Precio</button>
+          <span id="prices-count" class="toolbar-count">0 items</span>
+        </div>
+        <div id="prices-list" class="items-list"></div>
+      </section>
+
+      <!-- ========== SECTION: MATERIALS ========== -->
+      <section id="sec-materials" class="content-section">
+        <h2 class="section-title">Materiales</h2>
+        <p class="section-desc">Catálogo de materiales con imágenes, precios y ofertas flip-card.</p>
+        <div class="toolbar">
+          <button id="materials-add" class="btn btn--primary btn--sm">+ Agregar Material</button>
+          <span id="materials-count" class="toolbar-count">0 items</span>
+        </div>
+        <div id="materials-list" class="items-list"></div>
+      </section>
+
+      <!-- ========== SECTION: CONTACT ========== -->
+      <section id="sec-contact" class="content-section">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-desc">Información de contacto y ubicación.</p>
+        <form id="form-contact" class="editor-form">
+          <div class="field">
+            <label for="contact-phone">WhatsApp (número completo, ej: 543541682310)</label>
+            <input type="text" id="contact-phone" class="input" placeholder="543541682310" />
+          </div>
+          <div class="field">
+            <label for="contact-address">Dirección / Ubicación</label>
+            <input type="text" id="contact-address" class="input" placeholder="Santa María de Punilla, Córdoba." />
+          </div>
+          <div class="field">
+            <label for="contact-wamsg">Mensaje predeterminado de WhatsApp</label>
+            <input type="text" id="contact-wamsg" class="input" placeholder="Hola SASINKA Metal, quiero información..." />
+          </div>
+          <div class="field">
+            <label for="contact-cta">Texto CTA del footer</label>
+            <input type="text" id="contact-cta" class="input" placeholder="¿Querés una página como esta?" />
+          </div>
+          <div class="field">
+            <label for="contact-wa-cta">WhatsApp del CTA (si es distinto al principal)</label>
+            <input type="text" id="contact-wa-cta" class="input" placeholder="543541682310" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar Cambios</button>
+            <button type="button" class="btn btn--ghost" id="contact-revert">Revertir</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========== SECTION: CONFIG ========== -->
+      <section id="sec-config" class="content-section">
+        <h2 class="section-title">Configuración del Sitio</h2>
+        <p class="section-desc">Meta tags, título del sitio y marca del footer.</p>
+        <form id="form-config" class="editor-form">
+          <div class="field">
+            <label for="config-title">Título del sitio (etiqueta &lt;title&gt;)</label>
+            <input type="text" id="config-title" class="input" placeholder="SASINKA Metal - Compra de Chatarra, Cobre, Aluminio" />
+          </div>
+          <div class="field">
+            <label for="config-desc">Meta descripción</label>
+            <textarea id="config-desc" class="input input--textarea" placeholder="Compramos chatarra, cobre, aluminio y más en el acto..."></textarea>
+          </div>
+          <div class="field">
+            <label for="config-footer">Marca del footer</label>
+            <input type="text" id="config-footer" class="input" placeholder="SASINKA METALES" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar Cambios</button>
+            <button type="button" class="btn btn--ghost" id="config-revert">Revertir</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========== SECTION: COLORS ========== -->
+      <section id="sec-colors" class="content-section">
+        <h2 class="section-title">Colores del Sitio</h2>
+        <p class="section-desc">Personalizá los colores principales editando las variables CSS.</p>
+        <form id="form-colors" class="editor-form">
+          <div id="colors-list" class="colors-grid"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar Cambios</button>
+            <button type="button" class="btn btn--ghost" id="colors-revert">Revertir</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- PANEL DE PREVIEW / LOGS -->
+    <aside id="sidepanel">
+      <div class="sidepanel-header">
+        <span class="sidepanel-title">Consola</span>
+        <button id="sidepanel-clear" class="btn btn--ghost btn--xs" title="Limpiar">Limpiar</button>
+      </div>
+      <div id="sidepanel-logs" class="sidepanel-logs"></div>
+    </aside>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TOAST                                        -->
+  <!-- ============================================ -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ============================================ -->
+  <!-- SCRIPTS                                     -->
+  <!-- ============================================ -->
+  <script src="renderer.js"></script>
+</body>
+</html>

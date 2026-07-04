@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full antialiased" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SASINKA Metal - Compra de Chatarra, Cobre, Aluminio</title>
+  <meta name="description" content="Compramos chatarra, cobre, aluminio y más en el acto. Planta de reciclaje en Santa María de Punilla, Córdoba. Consultanos sin compromiso." />
+  <meta name="keywords" content="chatarra, cobre, aluminio, reciclaje, metales, Córdoba, Santa María de Punilla" />
+  <meta name="author" content="SASINKA Metal" />
+  <meta name="theme-color" content="#09090b" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:title" content="SASINKA Metal - Compra de Metales" />
+  <meta property="og:description" content="Compramos chatarra, cobre, aluminio y más en el acto." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" sizes="256x256" type="image/x-icon" />
+
+  <!-- Preload de fuentes críticas -->
+  <link rel="preload" href="assets/fonts/797e433ab948586e-s.p.0.q-h669a_dqa.woff2" as="font" crossorigin="anonymous" type="font/woff2" />
+  <link rel="preload" href="assets/fonts/caa3a2e1cccd8315-s.p.16t1db8_9y2o~.woff2" as="font" crossorigin="anonymous" type="font/woff2" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js" defer></script>
+  <!-- Configuración de Supabase (completar con tus credenciales) -->
+  <script src="js/supabase-config.js" defer></script>
+  <!-- Script de Administración CMS (define AdminStore para toda la app) -->
+  <script src="js/admin.js" defer></script>
+  <!-- Script principal (diferido para no bloquear renderizado) -->
+  <script src="js/app.js" defer></script>
+</head>
+<body class="min-h-full flex flex-col">
+  <!-- Contenedor principal -->
+  <div class="bg-zinc-950 text-white min-h-screen transition-colors duration-500"
+       style="background: var(--background); color: var(--foreground);">
+
+    <!-- ============================================ -->
+    <!-- NAVEGACIÓN                                    -->
+    <!-- ============================================ -->
+    <nav id="navbar"
+         class="navbar fixed top-0 w-full z-50 flex justify-between items-center border-b
+                backdrop-blur-xl bg-zinc-900/80 border-zinc-800 transition-transform duration-300">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 font-black text-red-600 cursor-pointer navbar-logo"
+           onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+           tabindex="0" role="button" aria-label="Volver al inicio">
+        <span class="tracking-tighter italic">SASINKA METALES</span>
+      </div>
+
+      <!-- Zona derecha: Theme toggle + Hamburguesa -->
+      <div class="flex items-center" style="gap:0.25rem;">
+        <!-- Theme toggle (siempre visible fuera del menú) -->
+        <button id="theme-toggle"
+                class="theme-toggle-btn"
+                aria-label="Cambiar tema claro/oscuro">
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+
+        <!-- Botón hamburguesa -->
+        <button id="hamburger-btn"
+                class="hamburger-btn"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="nav-menu-panel">
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Overlay del menú -->
+      <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+      <!-- Panel del menú hamburguesa -->
+      <div id="nav-menu-panel" class="nav-menu-panel" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+        <div class="nav-menu-content">
+          <button class="nav-menu-btn" data-scroll-to="materiales" tabindex="-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/>
+            </svg>
+            Materiales
+          </button>
+          <button class="nav-menu-btn" data-scroll-to="contacto" tabindex="-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" fill="currentColor"/>
+            </svg>
+            Contacto
+          </button>
+
+          <!-- Separador -->
+          <div class="nav-menu-divider" role="separator"></div>
+
+          <!-- Admin CMS -->
+          <button class="nav-menu-btn nav-menu-btn--admin" id="admin-menu-btn" tabindex="-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Admin CMS
+          </button>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- MAIN: HERO + SECCIONES                       -->
+    <!-- ============================================ -->
+    <main class="max-w-[1400px] mx-auto px-3 pt-24">
+
+      <!-- HERO -->
+      <section class="hero-section animate-fade-in">
+        <h1 class="hero-title font-black italic uppercase tracking-tighter leading-none
+                   text-red-700 opacity-90 mb-4"
+            style="margin-top: -105px;">SASINKA <br> METALES</h1>
+        <p class="hero-subtitle text-zinc-500 max-w-xl font-bold uppercase mb-10">Compramos chatarra, cobre, aluminio y más en el acto.</p>
+      </section>
+
+      <!-- LISTA DE PRECIOS -->
+      <section class="price-list-section animate-fade-in">
+        <div class="price-list" role="table" aria-label="Precios de materiales">
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">ACERO</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$300</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">ALUMINIO</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$120.099</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">BATERIA</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$350</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">BATERIA MOTO</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$300</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">BOCHA HELADERA</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$5.000</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">BRONCE</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$4.500</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">COBRE</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$12.500</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">PLOMO</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$600</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">RADIADOR</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$3.000</span>
+          </div>
+          <div class="price-row" role="row">
+            <span class="price-material" role="cell">CALEFON</span>
+            <span class="price-divider" aria-hidden="true"></span>
+            <span class="price-value" role="cell">$3.000</span>
+          </div>
+        </div>
+      </section>
+      <!-- MATERIALES -->
+      <section id="materiales" class="mb-24">
+        <h2 class="section-title font-black italic uppercase tracking-tighter leading-none text-red-700 opacity-90 mb-1" style="margin-top: 30px;">
+          Materiales
+        </h2>
+        <div id="materials-grid"
+             class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
+          <!-- El JS de materiales llena este contenedor dinámicamente -->
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto"
+               class="flex flex-col gap-8 py-12 border-t border-zinc-900 contact-section">
+        <!-- Info de ubicación -->
+        <div>
+          <h2 class="section-title font-black italic uppercase mb-6">Ubicación</h2>
+          <p class="text-zinc-500 mb-2 font-bold uppercase text-[10px] tracking-widest">
+            Planta de Reciclaje
+          </p>
+          <p class="font-black location-address">Santa María de Punilla, Córdoba.</p>
+        </div>
+
+        <!-- Formulario de contacto -->
+        <div class="bg-zinc-900 border-zinc-800 p-6 rounded-[2rem] border contact-form">
+          <h3 class="font-black italic uppercase mb-6">
+            Envíanos un mensaje
+          </h3>
+
+          <label for="contact-name" class="sr-only">Nombre</label>
+          <input id="contact-name"
+                 type="text"
+                 placeholder="Nombre"
+                 class="w-full p-4 rounded-2xl mb-4 outline-none border transition
+                        bg-zinc-800 border-transparent focus:border-red-600 text-base"
+                 autocomplete="name" />
+
+          <label for="contact-message" class="sr-only">¿Qué materiales tenés?</label>
+          <textarea id="contact-message"
+                    placeholder="¿Qué materiales tenés?"
+                    class="w-full p-4 rounded-2xl mb-4 h-28 outline-none border transition resize-none
+                           bg-zinc-800 border-transparent focus:border-red-600 text-base"></textarea>
+
+          <button id="contact-submit"
+                  class="w-full bg-red-700 py-3 rounded-2xl font-black uppercase tracking-widest
+                         hover:bg-red-600 text-white transition-colors cursor-pointer submit-btn">
+            Enviar
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="footer-section">
+      <div class="footer-inner">
+        <div class="footer-row">
+          <!-- Copyright -->
+          <div class="footer-col footer-copyright">
+            <p class="footer-copy-line">
+              &copy; 2026 <span class="footer-brand">SASINKA METALES</span>
+            </p>
+            <p class="footer-rights-line">
+              Todos los derechos reservados
+            </p>
+          </div>
+
+          <!-- Contacto para página -->
+          <div class="footer-col footer-contact">
+            <p class="footer-cta-line">¿Querés una página como esta?</p>
+            <a href="https://wa.me/543541682310"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="footer-wa-link"
+               aria-label="Contáctate al 3541-682310 por WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .169 5.325.163 11.876c-.002 2.073.553 4.142 1.612 5.95L0 24l6.304-1.645a11.82 11.82 0 005.73 1.459h.005c6.554 0 11.881-5.326 11.887-11.877a11.82 11.82 0 00-3.495-8.408z"/>
+              </svg>
+              <span class="footer-wa-number">3541682310</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- BOTONES FLOTANTES                            -->
+    <!-- ============================================ -->
+    <div class="fixed bottom-4 right-4 flex flex-col items-center gap-3 float-btns" style="z-index:100">
+      <!-- WhatsApp -->
+      <a id="whatsapp-float"
+         href="https://wa.me/543541682310?text=Hola%20SASINKA%20Metal%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20venta%20de%20materiales."
+         aria-label="Contactar por WhatsApp"
+         class="btn-float hover:scale-110 animate-bounce"
+         style="background-color:#25D366;animation-duration:3s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"
+             aria-hidden="true" focusable="false">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .169 5.325.163 11.876c-.002 2.073.553 4.142 1.612 5.95L0 24l6.304-1.645a11.82 11.82 0 005.73 1.459h.005c6.554 0 11.881-5.326 11.887-11.877a11.82 11.82 0 00-3.495-8.408z"/>
+        </svg>
+      </a>
+
+
+
+      <!-- Botón volver arriba -->
+      <button id="scroll-top"
+              class="btn-float bg-red-700 hover:scale-110"
+              aria-label="Volver arriba"
+              onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <span class="text-lg leading-none" aria-hidden="true">&#x2191;</span>
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <!-- ============================================ -->
+  <!-- ADMIN CMS - Overlay y Panel                -->
+  <!-- ============================================ -->
+  <div id="admin-cms-overlay" class="admin-cms-overlay" aria-hidden="true"></div>
+
+  <div id="admin-cms-panel" class="admin-cms" role="dialog" aria-modal="true" aria-label="Panel de administración">
+    <div class="admin-cms__container">
+      <div class="admin-cms__header">
+        <div class="admin-cms__header-left">
+          <div class="admin-cms__header-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="admin-cms__title">Admin CMS</div>
+            <div class="admin-cms__subtitle">Panel de Control</div>
+          </div>
+        </div>
+        <button class="admin-cms__close" aria-label="Cerrar panel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="admin-cms__body">
+        <!-- El JS renderiza el contenido aquí -->
+      </div>
+      <div class="admin-cms__footer">
+        <!-- El JS renderiza el footer aquí -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Pequeño script inline para evitar FOUC (Flash of Unstyled Content) -->
+  <script>
+    (function() {
+      var theme = localStorage.getItem('sasinka-theme');
+      if (!theme) {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var root = document.documentElement;
+      if (theme === 'light') {
+        root.style.setProperty('--background', '#ffffff');
+        root.style.setProperty('--foreground', '#171717');
+      } else {
+        root.style.setProperty('--background', '#0a0a0a');
+        root.style.setProperty('--foreground', '#ededed');
+      }
+    })();
+  </script>
+<!-- SSNKdeploy save: 2026-06-28 16:15:43 --><!-- SSNKdeploy save: 2026-06-28 16:18:04 --></body>
+</html>
